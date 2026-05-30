@@ -2,48 +2,63 @@ import { useEffect, useState } from "react";
 import { socket } from "../sockets/socket";
 
 export default function ChatBox({ discussionId }) {
-  const [message, setMessage] = useState("");
-  const [messages, setMessages] = useState([]);
+  const [msg, setMsg] = useState("");
+  const [msgs, setMsgs] = useState([]);
 
   useEffect(() => {
     socket.emit("join_room", discussionId);
 
     socket.on("receive_message", (data) => {
-      setMessages((prev) => [...prev, data]);
+      setMsgs((prev) => [...prev, data]);
     });
 
-    return () => {
-      socket.off("receive_message");
-    };
+    return () => socket.off("receive_message");
   }, [discussionId]);
 
-  const sendMessage = () => {
-    if (!message) return;
+  const send = () => {
+    if (!msg) return;
 
-    const data = {
+    socket.emit("send_message", {
       roomId: discussionId,
-      message,
-    };
+      message: msg,
+    });
 
-    socket.emit("send_message", data);
-    setMessage("");
+    setMsg("");
   };
 
   return (
-    <div style={{ padding: "10px" }}>
-      <div style={{ height: "300px", overflowY: "auto" }}>
-        {messages.map((msg, i) => (
-          <div key={i}>{msg.message}</div>
+    <div
+      style={{
+        marginTop: "20px",
+        padding: "15px",
+        background: "white",
+        borderRadius: "10px",
+      }}
+    >
+      <div
+        style={{
+          height: "250px",
+          overflowY: "auto",
+          border: "1px solid #eee",
+          padding: "10px",
+        }}
+      >
+        {msgs.map((m, i) => (
+          <div key={i} style={{ marginBottom: "8px" }}>
+            💬 {m.message}
+          </div>
         ))}
       </div>
 
-      <input
-        value={message}
-        onChange={(e) => setMessage(e.target.value)}
-        placeholder="Type message..."
-      />
+      <div style={{ display: "flex", marginTop: "10px" }}>
+        <input
+          value={msg}
+          onChange={(e) => setMsg(e.target.value)}
+          placeholder="Type message..."
+        />
 
-      <button onClick={sendMessage}>Send</button>
+        <button onClick={send}>Send</button>
+      </div>
     </div>
   );
 }

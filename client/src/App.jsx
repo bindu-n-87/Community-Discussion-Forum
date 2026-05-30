@@ -1,5 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 
+import Navbar from "./components/Navbar";
+
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
@@ -8,22 +10,27 @@ import CreateDiscussion from "./pages/CreateDiscussion";
 
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Login />} />
-      <Route path="/register" element={<Register />} />
+    <>
+      {/* NAVBAR - always visible */}
+      <Navbar />
 
-      <Route path="/dashboard" element={<Dashboard />} />
-
-      <Route
-        path="/create-discussion"
-        element={<CreateDiscussion />}
-      />
-
-      <Route
-        path="/discussion/:id"
-        element={<Discussion />}
-      />
-    </Routes>
+      {/* PAGE ROUTES */}
+      <div style={{ paddingTop: "10px" }}>
+        <Routes>
+          <Route path="/" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route
+            path="/create-discussion"
+            element={<CreateDiscussion />}
+          />
+          <Route
+            path="/discussion/:id"
+            element={<Discussion />}
+          />
+        </Routes>
+      </div>
+    </>
   );
 }
 
