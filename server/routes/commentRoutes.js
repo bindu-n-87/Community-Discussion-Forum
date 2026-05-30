@@ -8,10 +8,7 @@ const {
   getComments,
 } = require("../controllers/commentController");
 
-// GET COMMENTS (PUBLIC)
 router.get("/:id", getComments);
-
-// ADD COMMENT (PROTECTED)
 router.post("/:id", protect, addComment);
 
 module.exports = router;

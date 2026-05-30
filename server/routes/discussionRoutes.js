@@ -10,11 +10,9 @@ const {
   deleteDiscussion,
 } = require("../controllers/discussionController");
 
-// PUBLIC
 router.get("/", getDiscussions);
 router.get("/:id", getDiscussionById);
 
-// PROTECTED
 router.post("/", protect, createDiscussion);
 router.delete("/:id", protect, deleteDiscussion);
 

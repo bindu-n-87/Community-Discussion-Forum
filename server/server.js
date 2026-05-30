@@ -47,3 +47,11 @@ app.get("/", (req, res) => {
 server.listen(process.env.PORT || 5000, () => {
   console.log("Server running on port 5000");
 });
+
+const authRoutes = require("./routes/authRoutes");
+const discussionRoutes = require("./routes/discussionRoutes");
+const commentRoutes = require("./routes/commentRoutes");
+
+app.use("/api/auth", authRoutes);
+app.use("/api/discussions", discussionRoutes);
+app.use("/api/comments", commentRoutes);
