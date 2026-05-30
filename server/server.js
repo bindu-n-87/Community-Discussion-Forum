@@ -26,3 +26,7 @@ app.listen(PORT, () => {
 const authRoutes = require("./routes/authRoutes");
 
 app.use("/api/auth", authRoutes);
+
+const discussionRoutes = require("./routes/discussionRoutes");
+
+app.use("/api/discussions", discussionRoutes);
