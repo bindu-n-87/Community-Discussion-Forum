@@ -4,9 +4,9 @@ export default function Navbar() {
   const navigate = useNavigate();
 
   const logout = () => {
-    localStorage.removeItem("token");
-    navigate("/");
-  };
+  localStorage.removeItem("token");
+  window.location.href = "/";
+};
 
   return (
     <div

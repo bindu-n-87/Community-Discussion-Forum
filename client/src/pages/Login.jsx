@@ -8,10 +8,16 @@ export default function Login() {
   const navigate = useNavigate();
 
   const handleLogin = async () => {
+  try {
     const { data } = await login({ email, password });
+
     localStorage.setItem("token", data.token);
+
     navigate("/dashboard");
-  };
+  } catch (error) {
+    alert(error.response?.data?.message || "Login failed");
+  }
+};
 
   return (
     <div>
