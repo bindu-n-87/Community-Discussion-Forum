@@ -18,34 +18,42 @@ export default function ChatBox({ discussionId }) {
   const send = () => {
     if (!msg) return;
 
-    socket.emit("send_message", {
+    const data = {
       roomId: discussionId,
       message: msg,
-    });
+      sender: "You",
+    };
 
+    socket.emit("send_message", data);
+    setMsgs((prev) => [...prev, data]);
     setMsg("");
   };
 
   return (
-    <div
-      style={{
-        marginTop: "20px",
-        padding: "15px",
-        background: "white",
-        borderRadius: "10px",
-      }}
-    >
-      <div
-        style={{
-          height: "250px",
-          overflowY: "auto",
-          border: "1px solid #eee",
-          padding: "10px",
-        }}
-      >
+    <div style={{
+      marginTop: "20px",
+      background: "#fff",
+      padding: "15px",
+      borderRadius: "10px"
+    }}>
+      <div style={{ height: "250px", overflowY: "auto" }}>
         {msgs.map((m, i) => (
-          <div key={i} style={{ marginBottom: "8px" }}>
-            💬 {m.message}
+          <div
+            key={i}
+            style={{
+              textAlign: m.sender === "You" ? "right" : "left",
+              margin: "5px 0"
+            }}
+          >
+            <span style={{
+              display: "inline-block",
+              padding: "8px",
+              borderRadius: "8px",
+              background: m.sender === "You" ? "#2563eb" : "#e5e7eb",
+              color: m.sender === "You" ? "#fff" : "#000"
+            }}>
+              {m.message}
+            </span>
           </div>
         ))}
       </div>
@@ -56,7 +64,6 @@ export default function ChatBox({ discussionId }) {
           onChange={(e) => setMsg(e.target.value)}
           placeholder="Type message..."
         />
-
         <button onClick={send}>Send</button>
       </div>
     </div>
