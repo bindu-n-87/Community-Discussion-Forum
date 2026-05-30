@@ -30,3 +30,7 @@ app.use("/api/auth", authRoutes);
 const discussionRoutes = require("./routes/discussionRoutes");
 
 app.use("/api/discussions", discussionRoutes);
+
+const commentRoutes = require("./routes/commentRoutes");
+
+app.use("/api/comments", commentRoutes);
